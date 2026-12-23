@@ -3,6 +3,7 @@
 #include <atomic>
 #include <chrono>
 #include <condition_variable>
+#include <cstdint>
 #include <functional>
 #include <memory>
 #include <mutex>
@@ -62,7 +63,8 @@ protected:
     void SetUp() override {
         std::vector<std::unique_ptr<Sensor>> sensors;
         for (const SensorId id : kAllSensors) {
-            auto sensor = std::make_unique<TestSensor>(id, chamber, 42 + index(id));
+            const auto seed = static_cast<std::uint32_t>(42 + index(id));
+            auto sensor = std::make_unique<TestSensor>(id, chamber, seed);
             if (id == SensorId::Temperature) temperature = sensor.get();
             sensors.push_back(std::move(sensor));
         }
