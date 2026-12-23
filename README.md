@@ -3,6 +3,9 @@
 A C++17 simulator of a semiconductor process chamber with concurrent sensor
 monitoring, threshold control, fault detection and a latching emergency stop.
 
+**[Watch it in your browser](https://juileegiramkar.github.io/WaferGuard-/)**: recorded runs of
+every fault scenario, played back.
+
 It is a simulation for learning and demonstration. The physics is simplified and
 the limits are illustrative, so it is not suitable for controlling real equipment.
 
@@ -70,4 +73,5 @@ options. The exit code is 3 when the run ends in an emergency stop.
 
 - `include/waferguard`, `src`: the library
 - `app`: the command-line simulator
+- `docs`: the playback page, with simulator output recorded in `runs.json`
 - `tests`: unit, threaded system and end-to-end scenario tests
