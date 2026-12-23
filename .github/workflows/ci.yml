@@ -1,0 +1,26 @@
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { name: linux, os: ubuntu-latest, sanitize: "" }
+          - { name: linux-tsan, os: ubuntu-latest, sanitize: "thread" }
+          - { name: linux-asan-ubsan, os: ubuntu-latest, sanitize: "address,undefined" }
+          - { name: windows, os: windows-latest, sanitize: "" }
+    name: ${{ matrix.name }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - run: cmake -B build -DCMAKE_BUILD_TYPE=Release "-DWAFERGUARD_SANITIZE=${{ matrix.sanitize }}"
+      - run: cmake --build build --config Release --parallel
+      - run: ctest --test-dir build -C Release --output-on-failure --parallel 4
